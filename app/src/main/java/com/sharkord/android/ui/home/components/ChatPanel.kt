@@ -93,6 +93,8 @@ fun ChatPanel(
     onBackClick: () -> Unit,
     onUserClick: (Int) -> Unit = {},
     onChannelClick: (Int) -> Unit = {},
+    onStartVoiceCall: (() -> Unit)? = null,
+    onStartVideoCall: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
     viewModel: ChatViewModel = viewModel(key = "chat_$channelId")
 ) {
@@ -321,7 +323,9 @@ fun ChatPanel(
                 onTogglePinnedMessages = { viewModel.setPinnedMessagesVisible(!uiState.showPinnedMessages) },
                 isTablet = isTablet,
                 isChatFullScreen = isChatFullScreen,
-                onToggleFullScreen = onToggleFullScreen
+                onToggleFullScreen = onToggleFullScreen,
+                onStartVoiceCall = onStartVoiceCall,
+                onStartVideoCall = onStartVideoCall
             )
 
             // error Banner
